@@ -9,7 +9,11 @@ plugins {
 
 android {
     namespace = "com.example.fossdocs"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     testOptions {
         unitTests {
@@ -89,7 +93,10 @@ dependencies {
 // Optional for unit testing Room
     testImplementation(libs.androidx.room.testing)
     implementation(libs.poi) // For .doc support
-    implementation(libs.poi.ooxml) // For .docx support
+    implementation(libs.poi.ooxml) { // For .docx support
+        exclude(group = "org.apache.poi", module = "poi-ooxml-lite")
+    }
+    implementation(libs.poiooxmlfull)
     testImplementation(libs.junit)
     testImplementation (libs.robolectric)
     testImplementation (libs.mockito.mockito.core)
